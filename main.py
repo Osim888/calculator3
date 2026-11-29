@@ -1,7 +1,7 @@
 import sys
 from PyQt5.QtWidgets import (QApplication, QWidget,
-                            QPushButton, QVBoxLayout, QMessageBox)
-                             #QPlainTextEdit,QHBoxLayout)
+                            QPushButton, QVBoxLayout, QMessageBox,
+                             QPlainTextEdit) #,QHBoxLayout)
 from PyQt5.QtGui import QIcon
 
 class Calculator(QWidget):
@@ -11,8 +11,8 @@ class Calculator(QWidget):
 
     def initUI(self):
         
-        #self.te1 = QPlainTextEdit()
-        #self.te1.setReadOnly(True)
+        self.te1 = QPlainTextEdit()
+        self.te1.setReadOnly(True)
 
         self.btn1 = QPushButton('Message',self)
         self.btn1.clicked.connect(self.activeMessage)
@@ -26,7 +26,7 @@ class Calculator(QWidget):
         #hbox.addWidget(self.btn2)
 
         vbox = QVBoxLayout()
-        #vbox.addWidget(self.te1)
+        vbox.addWidget(self.te1)
         vbox.addStretch(1)
         vbox.addWidget(self.btn1)
         #vbox.addLayout(hbox)
@@ -40,8 +40,8 @@ class Calculator(QWidget):
         self.show()
 
     def activeMessage(self):
-        QMessageBox.information(self,"information","button clicked!")
-        #self.te1.appendPlainText("Button clicked!")
+        #QMessageBox.information(self,"information","button clicked!")
+        self.te1.appendPlainText("Button clicked!")
 
     #def clearMessage(self):
       #  self.te1.clear()p
